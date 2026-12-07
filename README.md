@@ -121,6 +121,9 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
+### 0.1.2 (2026-12-07)
+- (Exc3pt10n) Security update of a dependency (cross-spawn)
+
 ### 0.1.1 (2026-11-26)
 - (Exc3pt10n) Contact e-mail address of the author added
 

@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "philips-hue",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "news": {
+            "0.1.2": {
+                "en": "Security update of a dependency (cross-spawn)",
+                "de": "Sicherheitsupdate einer Abhängigkeit (cross-spawn)",
+                "ru": "Обновление безопасности зависимости (cross-spawn)",
+                "pt": "Atualização de segurança de uma dependência (cross-spawn)",
+                "nl": "Beveiligingsupdate van een afhankelijkheid (cross-spawn)",
+                "fr": "Mise à jour de sécurité d'une dépendance (cross-spawn)",
+                "it": "Aggiornamento di sicurezza di una dipendenza (cross-spawn)",
+                "es": "Actualización de seguridad de una dependencia (cross-spawn)",
+                "pl": "Aktualizacja bezpieczeństwa zależności (cross-spawn)",
+                "uk": "Оновлення безпеки залежності (cross-spawn)",
+                "zh-cn": "依赖项安全更新 (cross-spawn)"
+            },
             "0.1.1": {
                 "en": "Contact e-mail address of the author added",
                 "de": "E-Mail-Adresse des Autors ergänzt",
