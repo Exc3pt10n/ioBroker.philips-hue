@@ -20,9 +20,6 @@ Requirements: Hue bridge v2 (square model) or newer, js-controller >= 6.0.11, Ad
 Install the adapter like any other adapter from the ioBroker Admin interface (*Adapters*), then create an instance.
 Updates are installed the same way; the instance and its settings are kept.
 
-As long as the adapter is not listed in the ioBroker repository, use *Install from custom URL* in the *Adapters* tab
-(enable the expert mode if necessary) and enter the package name `iobroker.philips-hue`.
-
 ## Setup
 1. Create an instance of the adapter and open its settings.
 2. Select your bridge in the field "Bridge address". The adapter searches for bridges via mDNS and the Hue discovery service
