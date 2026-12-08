@@ -75,8 +75,8 @@ z. B. durch `npm audit fix`), muss die Version erhöht und vollständig eingetra
 
 ## Verteilung über npm
 
-Der Adapter wird über npm verteilt (Parameter `npm-package: true` im zentralen Workflow), vorerst nicht über das
-ioBroker-Repository:
+Der Adapter wird über npm verteilt (Parameter `npm-package: true` im zentralen Workflow) und ist im
+ioBroker-Repository (latest) gelistet. Das README enthält deshalb keine Installationsanleitung (Repochecker E6013):
 
 - Es gibt **kein** `prepare`-Skript: Nutzer bekommen das fertig gebaute Paket, der Build läuft nur in der CI.
 - `common.nogit` ist in `io-package.json` gesetzt (der Build liegt nicht im Repository).
