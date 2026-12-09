@@ -38,7 +38,8 @@ Updates are installed the same way; the instance and its settings are kept.
 | __Switch on with color changes__ | Also switch lights on when color, color temperature or effect is changed. If disabled, lights are only switched on via `on` and `brightness`. |
 
 ### Objects
-Object ids are derived from the names in the Hue app. Once created, an id is kept even if you rename the device in the Hue app,
+Object ids are derived from the names in the Hue app and only contain the letters a-z and A-Z, digits, `_` and `-`:
+umlauts are written with two letters (`Küche` becomes `Kueche`), accents are removed and all other characters are replaced by `_`. Once created, an id is kept even if you rename the device in the Hue app,
 so your scripts keep working. To get a new id after a rename, delete the object and restart the adapter.
 Objects of devices which are removed from the bridge are deleted automatically. Objects with custom settings (e.g. history) are kept and reported in the log, delete them manually if they are not needed anymore.
 
@@ -69,7 +70,7 @@ States are only created if at least one light supports the feature.
 | `colorMode`        |          | Lights only: `ct` (color temperature) or `xy` (color)                                             |
 | `effect`           |    ✓     | Lights only: effect like `candle` or `fire`, `no_effect` stops it. Possible values depend on the light |
 | `alert`            |    ✓     | Let the light(s) breathe once to identify them                                                    |
-| `reachable`        |          | Lights only: the light is reachable by the bridge                                                 |
+| `unreach`          |          | Lights only: the light is not reachable by the bridge                                             |
 | `activeScene`      |          | Rooms and zones only: name of the active scene, empty if none is active                           |
 | `command`          |    ✓     | Change several properties at once, see below                                                      |
 
@@ -88,7 +89,7 @@ For rooms and zones the bridge does not report color, color temperature and effe
 | `rotary`        |          | Steps of the last rotation of a dial, negative values mean counter clockwise                  |
 | `battery`       |          | Battery level in %                                                                             |
 | `lowBattery`    |          | Battery is low                                                                                 |
-| `reachable`     |          | Device is reachable by the bridge                                                              |
+| `unreach`       |          | Device is not reachable by the bridge                                                          |
 
 ### Commands
 The `command` state of a light, room or zone accepts a JSON object to change several properties with a single request.
@@ -118,6 +119,10 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
+### 0.2.0 (2026-12-09)
+- (Exc3pt10n) **Breaking:** object ids only contain ASCII characters, umlauts are transliterated (e.g. `Küche` → `Kueche`). Existing objects with other characters get a new id, update your scripts and visualizations
+- (Exc3pt10n) **Breaking:** the state `reachable` is replaced by `unreach` (role `indicator.maintenance.unreach`, `true` if the device is not reachable)
+
 ### 0.1.2 (2026-12-07)
 - (Exc3pt10n) Security update of a dependency (cross-spawn)
 

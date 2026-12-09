@@ -168,6 +168,9 @@ export function resourceKey(rtype: string, rid: string): string {
     return `${rtype}:${rid}`;
 }
 
+/** Letters which are written with two letters when no umlaut is available */
+const TRANSLITERATION: Record<string, string> = { Ä: 'Ae', Ö: 'Oe', Ü: 'Ue', ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' };
+
 /**
  * Make a name usable as part of an object id
  *
@@ -176,9 +179,23 @@ export function resourceKey(rtype: string, rid: string): string {
 export function sanitizeName(name: string): string {
     const sanitized = name
         .trim()
-        .replace(/[^\p{L}\p{N}_-]+/gu, '_')
+        .normalize('NFC')
+        .replace(/[ÄÖÜäöüß]/g, char => TRANSLITERATION[char] ?? char)
+        // remove accents: é -> e, ñ -> n, ...
+        .normalize('NFKD')
+        .replace(/\p{M}+/gu, '')
+        .replace(/[^a-zA-Z0-9_-]+/g, '_')
         .replace(/^_+|_+$/g, '');
     return sanitized || 'unnamed';
+}
+
+/**
+ * Check whether the last part of an object id only contains allowed characters
+ *
+ * @param part last part of the object id
+ */
+function isValidIdPart(part: string): boolean {
+    return /^[a-zA-Z0-9_-]+$/.test(part);
 }
 
 /**
@@ -218,7 +235,8 @@ class IdAllocator {
         if (
             existingId &&
             existingId.startsWith(`${prefix}.`) &&
-            !existingId.slice(prefix.length + 1).includes('.') &&
+            // ids of older versions could contain non-ASCII letters, these are replaced
+            isValidIdPart(existingId.slice(prefix.length + 1)) &&
             this.reserved.get(existingId.toLowerCase()) === key &&
             !this.used.has(existingId.toLowerCase())
         ) {
@@ -593,7 +611,11 @@ function buildLights(
 
         if (connectivity) {
             objects.push(
-                stateObject(`${id}.reachable`, { name: 'Reachable', type: 'boolean', role: 'indicator.reachable' }),
+                stateObject(`${id}.unreach`, {
+                    name: 'Unreachable',
+                    type: 'boolean',
+                    role: 'indicator.maintenance.unreach',
+                }),
             );
         }
 
@@ -696,7 +718,11 @@ function buildSensors(
         }
         if (has('zigbee_connectivity')) {
             objects.push(
-                stateObject(`${id}.reachable`, { name: 'Reachable', type: 'boolean', role: 'indicator.reachable' }),
+                stateObject(`${id}.unreach`, {
+                    name: 'Unreachable',
+                    type: 'boolean',
+                    role: 'indicator.maintenance.unreach',
+                }),
             );
         }
         for (const button of index.servicesOf<ButtonResource>(device, 'button')) {
@@ -962,7 +988,7 @@ function lightStates(entity: LightEntity, index: ResourceIndex): StateValues {
     const device = index.deviceOf(light);
     const connectivity = index.servicesOf<ZigbeeConnectivityResource>(device, 'zigbee_connectivity')[0];
     if (connectivity) {
-        states[`${base}.reachable`] = connectivity.status === 'connected';
+        states[`${base}.unreach`] = connectivity.status !== 'connected';
     }
 
     return states;
@@ -1064,7 +1090,7 @@ function sensorStates(entity: SensorEntity, index: ResourceIndex): StateValues {
 
     const connectivity = index.servicesOf<ZigbeeConnectivityResource>(device, 'zigbee_connectivity')[0];
     if (connectivity) {
-        states[`${base}.reachable`] = connectivity.status === 'connected';
+        states[`${base}.unreach`] = connectivity.status !== 'connected';
     }
 
     return states;

@@ -1,7 +1,8 @@
 node_modules/
 build/
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
 *.tgz
 .dev-server/
 coverage/

@@ -1,6 +1,6 @@
 {
   "name": "iobroker.philips-hue",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Philips Hue lights, sensors, switches, rooms, zones and scenes via the Hue Bridge API v2",
   "author": {
     "name": "Exc3pt10n",

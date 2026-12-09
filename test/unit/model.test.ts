@@ -15,7 +15,13 @@ const defaultOptions = { ignoreGroups: false, ignoreScenes: false };
 describe('model', () => {
     it('sanitizes names for object ids', () => {
         expect(sanitizeName('Living room')).to.equal('Living_room');
-        expect(sanitizeName('Küche.Decke (2)')).to.equal('Küche_Decke_2');
+        expect(sanitizeName('Küche.Decke (2)')).to.equal('Kueche_Decke_2');
+        expect(sanitizeName('Gäste-WC Außen')).to.equal('Gaeste-WC_Aussen');
+        expect(sanitizeName('ÄÖÜ')).to.equal('AeOeUe');
+        // decomposed umlaut (u + combining diaeresis)
+        expect(sanitizeName('Ku\u0308che')).to.equal('Kueche');
+        expect(sanitizeName('Café Ñandú')).to.equal('Cafe_Nandu');
+        expect(sanitizeName('客厅')).to.equal('unnamed');
         expect(sanitizeName('...')).to.equal('unnamed');
     });
 
@@ -35,7 +41,7 @@ describe('model', () => {
             'lights.Desk.effect',
             'lights.Desk.alert',
             'lights.Desk.command',
-            'lights.Desk.reachable',
+            'lights.Desk.unreach',
             'lights.Hall.brightness',
             'sensors.Switch.button1',
             'sensors.Switch.button4',
@@ -128,6 +134,19 @@ describe('model', () => {
         expect(light.name).to.equal('Desk lamp');
     });
 
+    it('replaces existing object ids with non-ASCII letters', () => {
+        const resources = createFixture();
+        (resources.find(r => r.id === 'dev-desk')!.metadata as { name: string }).name = 'Schreibtisch Küche';
+
+        // ids of version 0.1.x kept umlauts
+        const existing = new Map([[resourceKey('light', 'light-desk'), 'lights.Schreibtisch_Küche']]);
+        const model = buildModel(new ResourceIndex(resources), defaultOptions, existing);
+
+        const light = model.entities.find(e => e.kind === 'light' && e.lightId === 'light-desk')!;
+        expect(light.id).to.equal('lights.Schreibtisch_Kueche');
+        expect(model.objects.map(o => o.id).every(id => /^[a-zA-Z0-9_.-]*$/.test(id))).to.equal(true);
+    });
+
     it('does not let a new resource take the id of an existing one', () => {
         const resources = createFixture();
         // the hall light is now also called "Desk", but the original desk keeps its id
@@ -165,14 +184,14 @@ describe('model', () => {
             'lights.Desk.rgb': computeStates(desk, index)['lights.Desk.rgb'],
             'lights.Desk.colorMode': 'ct',
             'lights.Desk.effect': 'no_effect',
-            'lights.Desk.reachable': true,
+            'lights.Desk.unreach': false,
         });
         expect(computeStates(desk, index)['lights.Desk.rgb']).to.match(/^#[0-9A-F]{6}$/);
 
         expect(computeStates(hall, index)).to.deep.equal({
             'lights.Hall.on': false,
             'lights.Hall.brightness': 100,
-            'lights.Hall.reachable': false,
+            'lights.Hall.unreach': true,
         });
     });
 
@@ -218,7 +237,7 @@ describe('model', () => {
         expect(state('sensors.Switch')).to.deep.equal({
             'sensors.Switch.battery': 12,
             'sensors.Switch.lowBattery': true,
-            'sensors.Switch.reachable': true,
+            'sensors.Switch.unreach': false,
         });
         expect(state('sensors.Door')).to.deep.equal({
             'sensors.Door.open': true,
