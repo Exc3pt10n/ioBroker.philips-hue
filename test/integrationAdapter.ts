@@ -65,7 +65,7 @@ tests.integration(path.join(__dirname, '..'), {
 
                 expect((await getState('lights.Desk.brightness'))?.val).to.equal(50);
                 expect((await getState('lights.Desk.colorTemperature'))?.val).to.equal(2732);
-                expect((await getState('lights.Hall.reachable'))?.val).to.equal(false);
+                expect((await getState('lights.Hall.unreach'))?.val).to.equal(true);
                 expect((await getState('sensors.Door.open'))?.val).to.equal(true);
                 expect((await getState('sensors.Corridor_sensor.illuminance'))?.val).to.equal(100);
                 expect((await getState('rooms.Living_room.activeScene'))?.val).to.equal('Bright');

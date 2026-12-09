@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "philips-hue",
-        "version": "0.1.2",
+        "version": "0.2.0",
         "news": {
+            "0.2.0": {
+                "en": "Breaking: object IDs only contain ASCII characters (umlauts transliterated, e.g. Küche → Kueche), state 'reachable' replaced by 'unreach'",
+                "de": "Breaking: Objekt-IDs enthalten nur noch ASCII-Zeichen (Umlaute umschrieben, z. B. Küche → Kueche), State 'reachable' durch 'unreach' ersetzt",
+                "ru": "Несовместимое изменение: идентификаторы объектов содержат только символы ASCII (умляуты транслитерируются, например Küche → Kueche), состояние 'reachable' заменено на 'unreach'",
+                "pt": "Alteração incompatível: os IDs de objetos contêm apenas caracteres ASCII (tremas transliterados, p. ex. Küche → Kueche), estado 'reachable' substituído por 'unreach'",
+                "nl": "Brekende wijziging: object-ID's bevatten alleen ASCII-tekens (umlauts getranslitereerd, bijv. Küche → Kueche), status 'reachable' vervangen door 'unreach'",
+                "fr": "Changement incompatible : les ID d'objets ne contiennent que des caractères ASCII (trémas translittérés, p. ex. Küche → Kueche), état 'reachable' remplacé par 'unreach'",
+                "it": "Modifica incompatibile: gli ID degli oggetti contengono solo caratteri ASCII (dieresi traslitterate, ad es. Küche → Kueche), stato 'reachable' sostituito da 'unreach'",
+                "es": "Cambio incompatible: los ID de objetos solo contienen caracteres ASCII (diéresis transliteradas, p. ej. Küche → Kueche), estado 'reachable' reemplazado por 'unreach'",
+                "pl": "Zmiana niezgodna: identyfikatory obiektów zawierają tylko znaki ASCII (umlauty transliterowane, np. Küche → Kueche), stan 'reachable' zastąpiony przez 'unreach'",
+                "uk": "Несумісна зміна: ідентифікатори об'єктів містять лише символи ASCII (умлаути транслітеруються, напр. Küche → Kueche), стан 'reachable' замінено на 'unreach'",
+                "zh-cn": "不兼容变更：对象 ID 仅包含 ASCII 字符（变音字母转写，例如 Küche → Kueche），状态 'reachable' 替换为 'unreach'"
+            },
             "0.1.2": {
                 "en": "Security update of a dependency (cross-spawn)",
                 "de": "Sicherheitsupdate einer Abhängigkeit (cross-spawn)",

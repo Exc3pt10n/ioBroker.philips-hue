@@ -89,7 +89,7 @@ describe('commands', () => {
             CommandError,
             /Color is not supported/,
         );
-        expect(() => build('lights.Desk', 'lights.Desk.reachable', true)).to.throw(CommandError, /read-only/);
+        expect(() => build('lights.Desk', 'lights.Desk.unreach', true)).to.throw(CommandError, /read-only/);
     });
 
     it('handles alert buttons', () => {

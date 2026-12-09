@@ -20,7 +20,7 @@ parallel dazu installiert werden (Instanzen `philips-hue.<n>`). Kein Code, keine
 
 - README, `DEVELOPMENT.md`, Code, Kommentare und Log-Meldungen sind **englisch** (ioBroker-Repochecker).
 - Texte der Einstellungsseite stehen als englische Schlüssel in `admin/jsonConfig.json` und übersetzt in
-  `admin/i18n/<sprache>/translations.json` (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn).
+  `admin/i18n/<sprache>.json` (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn).
 - Objektnamen in `io-package.json` (`instanceObjects`) und `common.news` immer in allen 11 Sprachen.
 
 ## Versionierung
