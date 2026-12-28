@@ -119,6 +119,9 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
+### 0.2.2 (2026-12-28)
+- (Exc3pt10n) Updated `@iobroker/adapter-core` to 3.5.0 (support for js-controller 8, fixes for `getConfig()` and translations)
+
 ### 0.2.1 (2026-12-28)
 - (Exc3pt10n) Updated the type definitions of the ioBroker controller used for development (`@iobroker/types` 8)
 
