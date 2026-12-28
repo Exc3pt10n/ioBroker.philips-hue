@@ -19,6 +19,11 @@ updates:
       - dependency-name: '@types/node'
         update-types:
           - 'version-update:semver-major'
+      # typescript-eslint (via @iobroker/eslint-config) supports typescript >=4.8.4 <6.1.0,
+      # so a major bump cannot pass lint and type check; remove this once that range covers 6.x/7.x
+      - dependency-name: 'typescript'
+        update-types:
+          - 'version-update:semver-major'
 
   - package-ecosystem: 'github-actions'
     directory: '/'
