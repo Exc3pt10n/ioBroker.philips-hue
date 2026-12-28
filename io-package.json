@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "philips-hue",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "news": {
+            "0.2.2": {
+                "en": "Updated @iobroker/adapter-core to 3.5.0 (js-controller 8 support, fixes for getConfig() and translations)",
+                "de": "@iobroker/adapter-core auf 3.5.0 aktualisiert (Unterstützung für js-controller 8, Korrekturen an getConfig() und Übersetzungen)",
+                "ru": "@iobroker/adapter-core обновлён до 3.5.0 (поддержка js-controller 8, исправления getConfig() и переводов)",
+                "pt": "@iobroker/adapter-core atualizado para 3.5.0 (suporte para js-controller 8, correções em getConfig() e traduções)",
+                "nl": "@iobroker/adapter-core bijgewerkt naar 3.5.0 (ondersteuning voor js-controller 8, correcties in getConfig() en vertalingen)",
+                "fr": "@iobroker/adapter-core mis à jour vers 3.5.0 (prise en charge de js-controller 8, corrections de getConfig() et des traductions)",
+                "it": "@iobroker/adapter-core aggiornato a 3.5.0 (supporto per js-controller 8, correzioni a getConfig() e traduzioni)",
+                "es": "@iobroker/adapter-core actualizado a 3.5.0 (compatibilidad con js-controller 8, correcciones en getConfig() y traducciones)",
+                "pl": "@iobroker/adapter-core zaktualizowany do 3.5.0 (obsługa js-controller 8, poprawki getConfig() i tłumaczeń)",
+                "uk": "@iobroker/adapter-core оновлено до 3.5.0 (підтримка js-controller 8, виправлення getConfig() і перекладів)",
+                "zh-cn": "@iobroker/adapter-core 更新至 3.5.0（支持 js-controller 8，修复 getConfig() 和翻译）"
+            },
             "0.2.1": {
                 "en": "Updated development dependencies (type definitions @iobroker/types 8)",
                 "de": "Entwicklungsabhängigkeiten aktualisiert (Typdefinitionen @iobroker/types 8)",
