@@ -119,6 +119,9 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
+### 0.2.3 (2026-12-28)
+- (Exc3pt10n) Updated development dependencies (`@iobroker/testing` 6.3.6, `axios` 1.22.0)
+
 ### 0.2.2 (2026-12-28)
 - (Exc3pt10n) Updated `@iobroker/adapter-core` to 3.5.0 (support for js-controller 8, fixes for `getConfig()` and translations)
 

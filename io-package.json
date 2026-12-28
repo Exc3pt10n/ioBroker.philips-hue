@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "philips-hue",
-        "version": "0.2.2",
+        "version": "0.2.3",
         "news": {
+            "0.2.3": {
+                "en": "Updated development dependencies (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "de": "Entwicklungsabhängigkeiten aktualisiert (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "ru": "Обновлены зависимости для разработки (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "pt": "Atualizadas as dependências de desenvolvimento (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "nl": "Ontwikkelingsafhankelijkheden bijgewerkt (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "fr": "Dépendances de développement mises à jour (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "it": "Aggiornate le dipendenze di sviluppo (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "es": "Actualizadas las dependencias de desarrollo (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "pl": "Zaktualizowano zależności deweloperskie (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "uk": "Оновлено залежності для розробки (@iobroker/testing 6.3.6, axios 1.22.0)",
+                "zh-cn": "更新了开发依赖（@iobroker/testing 6.3.6、axios 1.22.0）"
+            },
             "0.2.2": {
                 "en": "Updated @iobroker/adapter-core to 3.5.0 (js-controller 8 support, fixes for getConfig() and translations)",
                 "de": "@iobroker/adapter-core auf 3.5.0 aktualisiert (Unterstützung für js-controller 8, Korrekturen an getConfig() und Übersetzungen)",
