@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "philips-hue",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "news": {
+            "0.2.1": {
+                "en": "Updated development dependencies (type definitions @iobroker/types 8)",
+                "de": "Entwicklungsabhängigkeiten aktualisiert (Typdefinitionen @iobroker/types 8)",
+                "ru": "Обновлены зависимости для разработки (определения типов @iobroker/types 8)",
+                "pt": "Atualizadas as dependências de desenvolvimento (definições de tipo @iobroker/types 8)",
+                "nl": "Ontwikkelingsafhankelijkheden bijgewerkt (typedefinities @iobroker/types 8)",
+                "fr": "Dépendances de développement mises à jour (définitions de types @iobroker/types 8)",
+                "it": "Aggiornate le dipendenze di sviluppo (definizioni di tipo @iobroker/types 8)",
+                "es": "Actualizadas las dependencias de desarrollo (definiciones de tipo @iobroker/types 8)",
+                "pl": "Zaktualizowano zależności deweloperskie (definicje typów @iobroker/types 8)",
+                "uk": "Оновлено залежності для розробки (визначення типів @iobroker/types 8)",
+                "zh-cn": "更新了开发依赖（类型定义 @iobroker/types 8）"
+            },
             "0.2.0": {
                 "en": "Breaking: object IDs only contain ASCII characters (umlauts transliterated, e.g. Küche → Kueche), state 'reachable' replaced by 'unreach'",
                 "de": "Breaking: Objekt-IDs enthalten nur noch ASCII-Zeichen (Umlaute umschrieben, z. B. Küche → Kueche), State 'reachable' durch 'unreach' ersetzt",
