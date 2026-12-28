@@ -1,6 +1,6 @@
 {
   "name": "iobroker.philips-hue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Philips Hue lights, sensors, switches, rooms, zones and scenes via the Hue Bridge API v2",
   "author": {
     "name": "Exc3pt10n",
@@ -50,7 +50,7 @@
   "devDependencies": {
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.4",
-    "@iobroker/types": "^7.2.5",
+    "@iobroker/types": "^8.0.0",
     "@tsconfig/node22": "^22.0.8",
     "@types/node": "^22.20.8",
     "ts-node": "^10.9.2",

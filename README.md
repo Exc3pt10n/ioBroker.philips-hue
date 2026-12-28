@@ -119,6 +119,9 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
+### 0.2.1 (2026-12-28)
+- (Exc3pt10n) Updated the type definitions of the ioBroker controller used for development (`@iobroker/types` 8)
+
 ### 0.2.0 (2026-12-09)
 - (Exc3pt10n) **Breaking:** object ids only contain ASCII characters, umlauts are transliterated (e.g. `Küche` → `Kueche`). Existing objects with other characters get a new id, update your scripts and visualizations
 - (Exc3pt10n) **Breaking:** the state `reachable` is replaced by `unreach` (role `indicator.maintenance.unreach`, `true` if the device is not reachable)
