@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "philips-hue",
-        "version": "0.2.3",
+        "version": "0.2.4",
         "news": {
+            "0.2.4": {
+                "en": "Security updates of dependencies (node-forge), no functional changes",
+                "de": "Sicherheitsupdates von Abhängigkeiten (node-forge), keine funktionalen Änderungen",
+                "ru": "Обновления безопасности зависимостей (node-forge), без функциональных изменений",
+                "pt": "Atualizações de segurança das dependências (node-forge), sem alterações funcionais",
+                "nl": "Beveiligingsupdates van afhankelijkheden (node-forge), geen functionele wijzigingen",
+                "fr": "Mises à jour de sécurité des dépendances (node-forge), aucune modification fonctionnelle",
+                "it": "Aggiornamenti di sicurezza delle dipendenze (node-forge), nessuna modifica funzionale",
+                "es": "Actualizaciones de seguridad de las dependencias (node-forge), sin cambios funcionales",
+                "pl": "Aktualizacje bezpieczeństwa zależności (node-forge), bez zmian funkcjonalnych",
+                "uk": "Оновлення безпеки залежностей (node-forge), без функціональних змін",
+                "zh-cn": "依赖项安全更新（node-forge），无功能变更"
+            },
             "0.2.3": {
                 "en": "Updated development dependencies (@iobroker/testing 6.3.6, axios 1.22.0)",
                 "de": "Entwicklungsabhängigkeiten aktualisiert (@iobroker/testing 6.3.6, axios 1.22.0)",
@@ -80,19 +93,6 @@
                 "pl": "Dodano adres e-mail autora",
                 "uk": "Додано адресу електронної пошти автора",
                 "zh-cn": "添加了作者的联系电子邮件地址"
-            },
-            "0.1.0": {
-                "en": "Initial release: Philips Hue adapter based on the Hue API v2 with event stream",
-                "de": "Erste Version: Philips-Hue-Adapter auf Basis der Hue API v2 mit Eventstream",
-                "ru": "Первая версия: адаптер Philips Hue на основе Hue API v2 с потоком событий",
-                "pt": "Primeira versão: adaptador Philips Hue baseado na Hue API v2 com fluxo de eventos",
-                "nl": "Eerste versie: Philips Hue-adapter op basis van de Hue API v2 met eventstream",
-                "fr": "Première version : adaptateur Philips Hue basé sur l'API Hue v2 avec flux d'événements",
-                "it": "Prima versione: adattatore Philips Hue basato sulla Hue API v2 con flusso di eventi",
-                "es": "Primera versión: adaptador Philips Hue basado en la Hue API v2 con flujo de eventos",
-                "pl": "Pierwsza wersja: adapter Philips Hue oparty na Hue API v2 ze strumieniem zdarzeń",
-                "uk": "Перша версія: адаптер Philips Hue на основі Hue API v2 з потоком подій",
-                "zh-cn": "首个版本：基于 Hue API v2 并支持事件流的 Philips Hue 适配器"
             }
         },
         "titleLang": {

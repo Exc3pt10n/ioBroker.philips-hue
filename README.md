@@ -121,6 +121,9 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
+### 0.2.4 (2027-01-01)
+- (Exc3pt10n) Security updates of dependencies (`node-forge`) found by `npm audit`. No functional changes
+
 ### 0.2.3 (2026-12-28)
 - (Exc3pt10n) Updated development dependencies (`@iobroker/testing` 6.3.6, `axios` 1.22.0)
 
