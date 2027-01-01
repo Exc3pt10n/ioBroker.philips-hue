@@ -40,12 +40,13 @@ Updates are installed the same way; the instance and its settings are kept.
 ### Objects
 Object ids are derived from the names in the Hue app and only contain the letters a-z and A-Z, digits, `_` and `-`:
 umlauts are written with two letters (`Küche` becomes `Kueche`), accents are removed and all other characters are replaced by `_`. Once created, an id is kept even if you rename the device in the Hue app,
-so your scripts keep working. To get a new id after a rename, delete the object and restart the adapter.
+so your scripts keep working. The display name follows the Hue app. To get a new id after a rename, delete the object and restart the adapter.
 Objects of devices which are removed from the bridge are deleted automatically. Objects with custom settings (e.g. history) are kept and reported in the log, delete them manually if they are not needed anymore.
 
 | Object                                  | Description                                                                         |
 |-----------------------------------------|-------------------------------------------------------------------------------------|
 | `philips-hue.0`                                 | The instance itself, named like the bridge                                          |
+| `philips-hue.0.info.connection`                 | `true` while the adapter is connected to the bridge                                 |
 | `philips-hue.0.lights.<name>`                   | A light                                                                             |
 | `philips-hue.0.rooms.<name>`                    | A room of the Hue app                                                               |
 | `philips-hue.0.zones.<name>`                    | A zone of the Hue app                                                               |
@@ -67,19 +68,19 @@ States are only created if at least one light supports the feature.
 | `colorTemperature` |    ✓     | Color temperature in Kelvin                                                                       |
 | `xy`               |    ✓     | Color as CIE xy coordinates, e.g. `[0.4573, 0.41]`                                               |
 | `rgb`              |    ✓     | Color as hex value, e.g. `#FF8800`. Only the color is set, use `brightness` for the brightness    |
-| `colorMode`        |          | Lights only: `ct` (color temperature) or `xy` (color)                                             |
+| `colorMode`        |          | Lights with color and color temperature only: `ct` (color temperature) or `xy` (color)                                             |
 | `effect`           |    ✓     | Lights only: effect like `candle` or `fire`, `no_effect` stops it. Possible values depend on the light |
 | `alert`            |    ✓     | Let the light(s) breathe once to identify them                                                    |
 | `unreach`          |          | Lights only: the light is not reachable by the bridge                                             |
-| `activeScene`      |          | Rooms and zones only: name of the active scene, empty if none is active                           |
+| `activeScene`      |          | Rooms and zones only: name of the active scene, empty if none is active. Not created without scenes                           |
 | `command`          |    ✓     | Change several properties at once, see below                                                      |
 
-For rooms and zones the bridge does not report color, color temperature and effect, so these states only show the last value set by ioBroker.
+For rooms and zones the bridge does not report color and color temperature, so these states only show the last value set by ioBroker. The group `all` has the same states as a room.
 
 #### Sensors
 | State           | Writable | Description                                                                                    |
 |-----------------|:--------:|------------------------------------------------------------------------------------------------|
-| `motion`        |          | Motion detected                                                                                |
+| `motion`        |          | Motion detected (motion sensors and cameras)                                                   |
 | `motionEnabled` |    ✓     | Enable/disable the motion detection                                                            |
 | `temperature`   |          | Temperature in °C                                                                              |
 | `illuminance`   |          | Illuminance in lux                                                                             |
@@ -94,6 +95,7 @@ For rooms and zones the bridge does not report color, color temperature and effe
 ### Commands
 The `command` state of a light, room or zone accepts a JSON object to change several properties with a single request.
 Supported keys are `on`, `brightness`, `brightnessDelta`, `colorTemperature`, `xy`, `rgb`, `effect`, `alert`, `transition` (in milliseconds) and, for rooms and zones, `scene`.
+`effect` only works for lights. `brightnessDelta` does not switch a light on. `scene` does not find smart scenes, use their switch instead. A command with an unknown key is rejected with a warning in the log.
 
 ```javascript
 // dim to 30 % with a warm white within 2 seconds
@@ -119,6 +121,9 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
+### 0.2.4 (2027-01-01)
+- (Exc3pt10n) Security updates of dependencies (`node-forge`) found by `npm audit`. No functional changes
+
 ### 0.2.3 (2026-12-28)
 - (Exc3pt10n) Updated development dependencies (`@iobroker/testing` 6.3.6, `axios` 1.22.0)
 
@@ -144,6 +149,6 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 ## License
 MIT License, see [LICENSE](LICENSE).
 
-Copyright (c) 2026 Exc3pt10n <kontakt@jansesoft.de>
+Copyright (c) 2026-2027 Exc3pt10n <kontakt@jansesoft.de>
 
 Philips and Hue are trademarks of Signify. This project is not affiliated with or endorsed by Signify.
