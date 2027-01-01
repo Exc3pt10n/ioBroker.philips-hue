@@ -144,6 +144,6 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 ## License
 MIT License, see [LICENSE](LICENSE).
 
-Copyright (c) 2026 Exc3pt10n <kontakt@jansesoft.de>
+Copyright (c) 2026-2027 Exc3pt10n <kontakt@jansesoft.de>
 
 Philips and Hue are trademarks of Signify. This project is not affiliated with or endorsed by Signify.
